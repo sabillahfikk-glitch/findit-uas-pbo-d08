@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Cari Laporan')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Cari Laporan</h1>
+            <p class="page-subtitle">Temukan barang hilang atau temuan berdasarkan kata kunci, kategori, lokasi, dan tipe.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a th:href="@{/reports/lost/new}" class="btn btn-outline-primary">Lapor Hilang</a>
+            <a th:href="@{/reports/found/new}" class="btn btn-primary">Lapor Temuan</a>
+        </div>
+    </div>
+
+    <div th:if="${param.created}" class="alert alert-success mb-3">Laporan berhasil dibuat. Smart matching dijalankan otomatis.</div>
+
+    <form class="panel card-body mb-4" method="get" th:action="@{/reports}">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4">
+                <label class="form-label" for="keyword">Kata kunci</label>
+                <input id="keyword" class="form-control" name="keyword" placeholder="Nama atau deskripsi barang" th:value="${keyword}">
+            </div>
+            <div class="col-md-3">
+                <label class="form-label" for="category">Kategori</label>
+                <select id="category" class="form-select" name="category">
+                    <option value="">Semua kategori</option>
+                    <option th:selected="${category=='Elektronik'}">Elektronik</option>
+                    <option th:selected="${category=='Dokumen'}">Dokumen</option>
+                    <option th:selected="${category=='Dompet/Tas'}">Dompet/Tas</option>
+                    <option th:selected="${category=='Kunci'}">Kunci</option>
+                    <option th:selected="${category=='Aksesoris'}">Aksesoris</option>
+                    <option th:selected="${category=='Lainnya'}">Lainnya</option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="location">Lokasi</label>
+                <input id="location" class="form-control" name="location" placeholder="Lokasi" th:value="${location}">
+            </div>
+            <div class="col-md-2">
+                <label class="form-label" for="type">Tipe</label>
+                <select id="type" class="form-select" name="type">
+                    <option value="">Semua tipe</option>
+                    <option value="LOST" th:selected="${type=='LOST'}">LOST</option>
+                    <option value="FOUND" th:selected="${type=='FOUND'}">FOUND</option>
+                </select>
+            </div>
+            <div class="col-md-1 d-grid"><button class="btn btn-primary" type="submit">Cari</button></div>
+        </div>
+    </form>
+
+    <div class="row g-3">
+        <div class="col-sm-6 col-lg-4" th:each="r : ${reports}">
+            <article class="card report-card">
+                <img th:if="${r.imagePath != null}" th:src="${r.imagePath}" class="report-img" alt="Foto barang">
+                <div th:if="${r.imagePath == null}" class="report-img-placeholder">Tidak ada foto</div>
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-center mb-2 gap-2">
+                        <span class="type-badge" th:text="${r.reportType}">LOST</span>
+                        <span class="badge-status" th:classappend="${' status-' + r.status}" th:text="${r.status}">OPEN</span>
+                    </div>
+                    <h2 class="h5 mb-1" th:text="${r.itemName}">Nama barang</h2>
+                    <p class="meta mb-1" th:text="${r.category + ' • ' + r.location}">Kategori • Lokasi</p>
+                    <p class="meta mb-2" th:text="${'Tanggal: ' + r.eventDate}">Tanggal</p>
+                    <p class="small text-muted mb-3" th:text="${#strings.abbreviate(r.description, 110)}">Deskripsi</p>
+                    <a th:href="@{'/reports/' + ${r.id}}" class="btn btn-sm btn-outline-primary mt-auto align-self-start">Lihat detail</a>
+                </div>
+            </article>
+        </div>
+        <div class="col-12" th:if="${#lists.isEmpty(reports)}">
+            <div class="panel empty-state">
+                <div class="icon">🔎</div>
+                <div class="fw-semibold">Tidak ada laporan yang cocok</div>
+                <div class="small">Coba ubah kata kunci atau filter pencarian.</div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Detail Laporan')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div th:if="${param.claimed}" class="alert alert-success mb-3">Klaim berhasil diajukan. Menunggu verifikasi admin.</div>
+    <div class="row g-3">
+        <div class="col-lg-7">
+            <article class="panel mb-3 overflow-hidden">
+                <img th:if="${report.imagePath != null}" th:src="${report.imagePath}" style="width:100%;max-height:380px;object-fit:cover;" alt="Foto barang">
+                <div class="card-body">
+                    <div class="d-flex gap-2 mb-2 flex-wrap">
+                        <span class="type-badge" th:text="${report.reportType}">FOUND</span>
+                        <span class="badge-status" th:classappend="${' status-' + report.status}" th:text="${report.status}">OPEN</span>
+                    </div>
+                    <h1 class="h3 mb-2" th:text="${report.itemName}">Nama barang</h1>
+                    <p class="meta mb-3" th:text="${report.category + ' • ' + report.location + ' • ' + report.eventDate}">Meta</p>
+                    <p class="mb-4" th:text="${report.description}">Deskripsi</p>
+                    <dl class="row mb-0 small">
+                        <dt class="col-sm-4 text-muted">Pelapor</dt><dd class="col-sm-8" th:text="${report.reporter.name}"></dd>
+                        <dt class="col-sm-4 text-muted">Kontak</dt><dd class="col-sm-8" th:text="${report.reporter.email}"></dd>
+                        <dt class="col-sm-4 text-muted">Dibuat</dt><dd class="col-sm-8" th:text="${#temporals.format(report.createdAt, 'dd MMM yyyy HH:mm')}"></dd>
+                        <dt class="col-sm-4 text-muted" th:if="${report.reportType.name() == 'LOST'}">Detail terakhir dilihat</dt>
+                        <dd class="col-sm-8" th:if="${report.reportType.name() == 'LOST'}" th:text="${report.lastSeenDetail ?: '-'}"></dd>
+                        <dt class="col-sm-4 text-muted" th:if="${report.reportType.name() == 'FOUND'}">Lokasi penyimpanan</dt>
+                        <dd class="col-sm-8" th:if="${report.reportType.name() == 'FOUND'}" th:text="${report.storageLocation ?: '-'}"></dd>
+                    </dl>
+                </div>
+            </article>
+
+            <section class="panel" th:if="${report.reportType.name() == 'FOUND'}">
+                <div class="card-body">
+                    <h2 class="section-title">Klaim pada Laporan Ini</h2>
+                    <div th:if="${#lists.isEmpty(claims)}" class="meta">Belum ada klaim.</div>
+                    <div th:each="c : ${claims}" class="border rounded-3 p-3 mb-2 bg-light-subtle">
+                        <div class="d-flex justify-content-between align-items-start gap-2 mb-1">
+                            <div class="fw-semibold" th:text="${c.claimant.name}">Nama</div>
+                            <span class="badge-status" th:classappend="${' status-' + c.status}" th:text="${c.status}">PENDING</span>
+                        </div>
+                        <div class="meta mb-2" th:text="${#temporals.format(c.claimDate, 'dd MMM yyyy HH:mm')}"></div>
+                        <div class="small mb-1" th:text="${c.proofDescription}"></div>
+                        <div class="small text-muted" th:if="${c.reviewNote != null}" th:text="${'Catatan admin: ' + c.reviewNote}"></div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div class="col-lg-5">
+            <section class="panel mb-3">
+                <div class="card-body">
+                    <h2 class="section-title">Kandidat Kecocokan</h2>
+                    <p class="meta mb-3">Dihasilkan otomatis oleh smart matching (skor &ge; 70%).</p>
+                    <div th:if="${#lists.isEmpty(matches)}" class="meta">Belum ada kandidat kecocokan.</div>
+                    <div th:each="m : ${matches}" class="border rounded-3 p-3 mb-2">
+                        <div class="d-flex justify-content-between gap-2 align-items-start">
+                            <a class="fw-semibold text-decoration-none" th:href="@{'/reports/' + ${report.reportType.name() == 'LOST' ? m.foundReport.id : m.lostReport.id}}"
+                               th:text="${report.reportType.name() == 'LOST' ? m.foundReport.itemName : m.lostReport.itemName}">Item</a>
+                            <span class="badge-status status-MATCHED" th:text="${#numbers.formatDecimal(m.score * 100, 1, 0) + '%'}">80%</span>
+                        </div>
+                        <div class="meta mt-1" th:text="${report.reportType.name() == 'LOST' ? m.foundReport.location : m.lostReport.location}">Lokasi</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="panel" th:if="${report.reportType.name() == 'FOUND' and (report.status.name() == 'OPEN' or report.status.name() == 'MATCHED' or report.status.name() == 'CLAIMED')}">
+                <div class="card-body">
+                    <h2 class="section-title">Ajukan Klaim</h2>
+                    <p class="meta mb-3">Jika ini barang Anda, jelaskan bukti kepemilikan yang spesifik.</p>
+                    <a th:href="@{'/claims/new'(foundReportId=${report.id})}" class="btn btn-primary">Ajukan Klaim</a>
+                </div>
+            </section>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

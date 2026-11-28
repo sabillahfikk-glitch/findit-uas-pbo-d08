@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Notifikasi')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container" style="max-width:900px;">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Notifikasi</h1>
+            <p class="page-subtitle">Pembaruan kecocokan dan status klaim Anda.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="list-group list-group-flush">
+            <div th:each="n : ${notifications}" class="list-group-item p-3 d-flex justify-content-between gap-3 align-items-start" th:style="${!n.read} ? 'background:#f8fbf9;' : ''">
+                <div>
+                    <div th:classappend="${!n.read} ? 'fw-semibold' : ''" th:text="${n.message}"></div>
+                    <div class="meta mt-1" th:text="${n.type + ' • ' + #temporals.format(n.createdAt, 'dd MMM yyyy HH:mm')}"></div>
+                </div>
+                <form th:if="${!n.read}" th:action="@{'/notifications/' + ${n.id} + '/read'}" method="post">
+                    <button class="btn btn-sm btn-soft" type="submit">Tandai dibaca</button>
+                </form>
+                <span th:if="${n.read}" class="small text-muted">Dibaca</span>
+            </div>
+            <div th:if="${#lists.isEmpty(notifications)}" class="empty-state">
+                <div class="icon">🔔</div>
+                <div class="fw-semibold">Belum ada notifikasi</div>
+                <div class="small">Notifikasi kecocokan dan klaim akan muncul di sini.</div>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

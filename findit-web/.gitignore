@@ -1,0 +1,7 @@
+/target/
+/uploads/
+application-local.properties
+*.log
+.idea/
+*.iml
+.DS_Store

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Terjadi Masalah')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container" style="max-width:760px;">
+    <div class="panel">
+        <div class="card-body p-4">
+            <div class="text-danger fw-bold small text-uppercase mb-2">Error</div>
+            <h1 class="h4 mb-2">Terjadi masalah</h1>
+            <p class="text-muted mb-4" th:text="${errorMessage}">Error</p>
+            <a th:href="@{/dashboard}" class="btn btn-primary">Kembali ke Dashboard</a>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

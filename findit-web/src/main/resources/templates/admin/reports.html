@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Admin Laporan')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Semua Laporan</h1>
+            <p class="page-subtitle">Tinjau seluruh laporan lost &amp; found dalam sistem.</p>
+        </div>
+    </div>
+    <form class="panel card-body mb-3" method="get" th:action="@{/admin/reports}">
+        <div class="row g-2 align-items-end">
+            <div class="col-md-4"><label class="form-label" for="keyword">Kata kunci</label><input id="keyword" class="form-control" name="keyword" th:value="${keyword}"></div>
+            <div class="col-md-3"><label class="form-label" for="category">Kategori</label><input id="category" class="form-control" name="category" th:value="${category}"></div>
+            <div class="col-md-2"><label class="form-label" for="location">Lokasi</label><input id="location" class="form-control" name="location" th:value="${location}"></div>
+            <div class="col-md-2"><label class="form-label" for="type">Tipe</label><select id="type" class="form-select" name="type"><option value="">Semua</option><option value="LOST" th:selected="${type=='LOST'}">LOST</option><option value="FOUND" th:selected="${type=='FOUND'}">FOUND</option></select></div>
+            <div class="col-md-1 d-grid"><button class="btn btn-primary" type="submit">Filter</button></div>
+        </div>
+    </form>
+    <div class="panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>ID</th><th>Tipe</th><th>Barang</th><th>Pelapor</th><th>Status</th><th>Tanggal</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${reports}">
+                    <td class="meta" th:text="${r.id}"></td>
+                    <td><span class="type-badge" th:text="${r.reportType}"></span></td>
+                    <td class="fw-semibold" th:text="${r.itemName}"></td>
+                    <td class="meta" th:text="${r.reporter.email}"></td>
+                    <td><span class="badge-status" th:classappend="${' status-' + r.status}" th:text="${r.status}"></span></td>
+                    <td class="meta" th:text="${r.eventDate}"></td>
+                    <td class="text-end"><a th:href="@{'/reports/' + ${r.id}}" class="btn btn-sm btn-outline-primary">Detail</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(reports)}"><td colspan="7"><div class="empty-state"><div class="fw-semibold">Tidak ada laporan.</div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

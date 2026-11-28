@@ -1,0 +1,98 @@
+[
+  {
+    "id": "TC-01",
+    "name": "Register valid",
+    "status": "Pass",
+    "actual": "Redirect ke /login?registered; pesan sukses registrasi tampil.",
+    "bukti": "TC-01-register-valid-result.png",
+    "note": ""
+  },
+  {
+    "id": "TC-02",
+    "name": "Register email duplikat",
+    "status": "Pass",
+    "actual": "Pesan error 'email sudah terdaftar' tampil; data tidak ganda.",
+    "bukti": "TC-02-register-duplicate.png",
+    "note": ""
+  },
+  {
+    "id": "TC-03",
+    "name": "Login valid",
+    "status": "Pass",
+    "actual": "Redirect ke /dashboard setelah login member valid.",
+    "bukti": "TC-03-login-valid.png",
+    "note": ""
+  },
+  {
+    "id": "TC-04",
+    "name": "Login password salah",
+    "status": "Pass",
+    "actual": "Login ditolak; alert error tampil di halaman login.",
+    "bukti": "TC-04-login-wrong-password.png",
+    "note": ""
+  },
+  {
+    "id": "TC-05",
+    "name": "Buat laporan hilang valid",
+    "status": "Pass",
+    "actual": "Laporan hilang tersimpan; redirect ke /reports/my?created.",
+    "bukti": "TC-05-lost-report-result.png",
+    "note": ""
+  },
+  {
+    "id": "TC-06",
+    "name": "Validasi field wajib kosong",
+    "status": "Pass",
+    "actual": "Form menampilkan error validasi dan tetap di halaman form.",
+    "bukti": "TC-06-validation-empty.png",
+    "note": ""
+  },
+  {
+    "id": "TC-07",
+    "name": "Upload file tidak valid",
+    "status": "Pass",
+    "actual": "Sistem menangani file non-gambar tanpa crash server (ditolak/diabaikan aman).",
+    "bukti": "TC-07-invalid-upload-result.png",
+    "note": ""
+  },
+  {
+    "id": "TC-08",
+    "name": "Smart matching",
+    "status": "Pass",
+    "actual": "Laporan lost/found mirip menghasilkan kandidat kecocokan (skor 100%) pada detail laporan.",
+    "bukti": "TC-08-matching-lost-detail.png",
+    "note": "Diverifikasi juga pada TC-08-matching-found-detail.png; match_results tersimpan di DB."
+  },
+  {
+    "id": "TC-09",
+    "name": "Ajukan klaim valid",
+    "status": "Pass",
+    "actual": "Klaim berhasil diajukan; redirect ke detail report dengan status claimed/PENDING.",
+    "bukti": "TC-09-claim-submitted.png",
+    "note": "Form klaim: TC-09-claim-form.png"
+  },
+  {
+    "id": "TC-10",
+    "name": "Klaim duplikat",
+    "status": "Pass",
+    "actual": "Sistem menolak klaim duplikat dengan pesan: 'Anda sudah memiliki klaim pending untuk barang ini'.",
+    "bukti": "TC-10-duplicate-claim.png",
+    "note": ""
+  },
+  {
+    "id": "TC-11",
+    "name": "Admin approve klaim",
+    "status": "Pass",
+    "actual": "Admin menyetujui klaim; status APPROVED tampil, klaim lain REJECTED, redirect verified.",
+    "bukti": "TC-11-claim-approved.png",
+    "note": "Halaman sebelum approve: TC-11-admin-claims.png; DB: claim 2 APPROVED, claim 1 REJECTED."
+  },
+  {
+    "id": "TC-12",
+    "name": "Member akses halaman admin",
+    "status": "Pass",
+    "actual": "Akses ditolak (HTTP 403) saat member membuka /admin/claims.",
+    "bukti": "TC-12-member-access-admin.png",
+    "note": ""
+  }
+]

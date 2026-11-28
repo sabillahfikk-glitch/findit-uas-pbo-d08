@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head(${mode == 'lost' ? 'Buat Laporan Hilang' : 'Buat Laporan Ditemukan'})}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container" style="max-width: 860px;">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title" th:text="${mode == 'lost' ? 'Lapor Barang Hilang' : 'Lapor Barang Ditemukan'}">Lapor</h1>
+            <p class="page-subtitle">Isi detail yang jelas agar smart matching dapat menemukan kecocokan lebih akurat.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="card-body p-4">
+            <form th:action="${mode == 'lost'} ? @{/reports/lost} : @{/reports/found}" method="post" enctype="multipart/form-data" th:object="${reportRequest}">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label" for="itemName">Nama Barang *</label>
+                        <input id="itemName" class="form-control" th:field="*{itemName}" required>
+                        <div class="text-danger small mt-1" th:errors="*{itemName}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="category">Kategori *</label>
+                        <select id="category" class="form-select" th:field="*{category}" required>
+                            <option value="">Pilih kategori</option>
+                            <option value="Elektronik">Elektronik</option>
+                            <option value="Dokumen">Dokumen</option>
+                            <option value="Dompet/Tas">Dompet/Tas</option>
+                            <option value="Kunci">Kunci</option>
+                            <option value="Aksesoris">Aksesoris</option>
+                            <option value="Lainnya">Lainnya</option>
+                        </select>
+                        <div class="text-danger small mt-1" th:errors="*{category}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="location" th:text="${mode == 'lost' ? 'Lokasi Terakhir Dilihat *' : 'Lokasi Ditemukan *'}">Lokasi</label>
+                        <input id="location" class="form-control" th:field="*{location}" required>
+                        <div class="text-danger small mt-1" th:errors="*{location}"></div>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label" for="eventDate" th:text="${mode == 'lost' ? 'Tanggal Hilang *' : 'Tanggal Ditemukan *'}">Tanggal</label>
+                        <input id="eventDate" type="date" class="form-control" th:field="*{eventDate}" required>
+                        <div class="text-danger small mt-1" th:errors="*{eventDate}"></div>
+                    </div>
+                    <div class="col-12" th:if="${mode == 'lost'}">
+                        <label class="form-label" for="lastSeenDetail">Detail Lokasi Terakhir <span class="text-muted fw-normal">(opsional)</span></label>
+                        <input id="lastSeenDetail" class="form-control" th:field="*{lastSeenDetail}" placeholder="Contoh: meja dekat jendela, ruang 204">
+                    </div>
+                    <div class="col-12" th:if="${mode == 'found'}">
+                        <label class="form-label" for="storageLocation">Lokasi Penyimpanan <span class="text-muted fw-normal">(opsional)</span></label>
+                        <input id="storageLocation" class="form-control" th:field="*{storageLocation}" placeholder="Contoh: Pos satpam gedung A">
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="description">Deskripsi *</label>
+                        <textarea id="description" class="form-control" rows="4" th:field="*{description}" required placeholder="Warna, merek, ciri khusus, isi, dll."></textarea>
+                        <div class="text-danger small mt-1" th:errors="*{description}"></div>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label" for="image">Foto Barang <span class="text-muted fw-normal">(JPG/PNG, maks 2MB)</span></label>
+                        <input id="image" type="file" name="image" class="form-control" accept="image/png,image/jpeg">
+                    </div>
+                </div>
+                <div class="mt-4 d-flex gap-2">
+                    <button class="btn btn-primary" type="submit">Simpan Laporan</button>
+                    <a th:href="@{/reports}" class="btn btn-soft">Batal</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

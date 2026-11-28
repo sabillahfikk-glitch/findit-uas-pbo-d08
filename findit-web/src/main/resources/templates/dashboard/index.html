@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle">Halo, <span th:text="${username}"></span>. Kelola laporan barang hilang dan temuan Anda.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a th:href="@{/reports/lost/new}" class="btn btn-outline-primary">Buat Laporan Hilang</a>
+            <a th:href="@{/reports/found/new}" class="btn btn-primary">Buat Laporan Temuan</a>
+        </div>
+    </div>
+
+    <div class="row g-3 mb-4" th:if="${isAdmin}">
+        <div class="col-6 col-xl-3"><div class="panel stat-card"><div class="stat-label">Total Laporan</div><div class="stat-value" th:text="${totalReports}">0</div><div class="stat-meta">Semua laporan di sistem</div></div></div>
+        <div class="col-6 col-xl-2"><div class="panel stat-card"><div class="stat-label">Lost</div><div class="stat-value" th:text="${lostCount}">0</div><div class="stat-meta">Barang hilang</div></div></div>
+        <div class="col-6 col-xl-2"><div class="panel stat-card"><div class="stat-label">Found</div><div class="stat-value" th:text="${foundCount}">0</div><div class="stat-meta">Barang ditemukan</div></div></div>
+        <div class="col-6 col-xl-2"><div class="panel stat-card"><div class="stat-label">Returned</div><div class="stat-value" th:text="${returnedCount}">0</div><div class="stat-meta">Berhasil dikembalikan</div></div></div>
+        <div class="col-12 col-xl-3"><div class="panel stat-card"><div class="stat-label">Claim Pending</div><div class="stat-value" th:text="${pendingClaims}">0</div><div class="stat-meta"><a th:href="@{/admin/claims}">Buka verifikasi klaim</a></div></div></div>
+    </div>
+
+    <div class="row g-3 mb-4" th:unless="${isAdmin}">
+        <div class="col-6 col-md-3"><div class="panel stat-card"><div class="stat-label">Laporan Saya</div><div class="stat-value" th:text="${myReports}">0</div><div class="stat-meta">Total milik Anda</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat-card"><div class="stat-label">Lost</div><div class="stat-value" th:text="${myLost}">0</div><div class="stat-meta">Laporan hilang</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat-card"><div class="stat-label">Found</div><div class="stat-value" th:text="${myFound}">0</div><div class="stat-meta">Laporan temuan</div></div></div>
+        <div class="col-6 col-md-3"><div class="panel stat-card"><div class="stat-label">Klaim Saya</div><div class="stat-value" th:text="${myClaims}">0</div><div class="stat-meta"><a th:href="@{/claims/my}">Lihat riwayat</a></div></div></div>
+    </div>
+
+    <div class="panel">
+        <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-3 gap-2">
+                <div>
+                    <h2 class="section-title mb-0">Laporan Terbaru</h2>
+                    <div class="meta">Pantau aktivitas laporan terkini.</div>
+                </div>
+                <a th:href="@{/reports}" class="btn btn-soft btn-sm">Lihat semua</a>
+            </div>
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead><tr><th>Tipe</th><th>Barang</th><th>Lokasi</th><th>Status</th><th></th></tr></thead>
+                    <tbody>
+                    <tr th:each="r : ${recentReports}">
+                        <td><span class="type-badge" th:text="${r.reportType}">LOST</span></td>
+                        <td class="fw-semibold" th:text="${r.itemName}">Item</td>
+                        <td class="meta" th:text="${r.location}">Lokasi</td>
+                        <td><span class="badge-status" th:classappend="${' status-' + r.status}" th:text="${r.status}">OPEN</span></td>
+                        <td class="text-end"><a th:href="@{'/reports/' + ${r.id}}" class="btn btn-sm btn-outline-primary">Detail</a></td>
+                    </tr>
+                    <tr th:if="${#lists.isEmpty(recentReports)}">
+                        <td colspan="5">
+                            <div class="empty-state">
+                                <div class="icon">📋</div>
+                                <div class="fw-semibold">Belum ada laporan</div>
+                                <div class="small">Buat laporan hilang atau temuan untuk memulai.</div>
+                            </div>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

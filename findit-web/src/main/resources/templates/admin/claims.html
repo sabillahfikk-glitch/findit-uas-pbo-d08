@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Verifikasi Klaim')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Verifikasi Klaim</h1>
+            <p class="page-subtitle">Tinjau bukti kepemilikan dan setujui atau tolak klaim.</p>
+        </div>
+    </div>
+    <div th:if="${param.verified}" class="alert alert-success mb-3">Keputusan klaim berhasil disimpan.</div>
+    <div class="panel">
+        <div class="table-responsive">
+            <table class="table align-middle mb-0">
+                <thead><tr><th>Barang</th><th>Pengklaim</th><th>Bukti</th><th>Status</th><th style="min-width:280px;">Aksi</th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${claims}">
+                    <td>
+                        <div class="fw-semibold" th:text="${c.foundReport.itemName}"></div>
+                        <a th:href="@{'/reports/' + ${c.foundReport.id}}" class="small text-decoration-none">Lihat laporan</a>
+                    </td>
+                    <td>
+                        <div class="fw-semibold" th:text="${c.claimant.name}"></div>
+                        <div class="meta" th:text="${c.claimant.email}"></div>
+                    </td>
+                    <td style="min-width:260px"><div class="small" th:text="${c.proofDescription}"></div></td>
+                    <td><span class="badge-status" th:classappend="${' status-' + c.status}" th:text="${c.status}"></span></td>
+                    <td>
+                        <div th:if="${c.status.name() == 'PENDING'}">
+                            <form th:action="@{'/admin/claims/' + ${c.id} + '/verify'}" method="post" class="d-flex flex-column gap-2">
+                                <input type="text" name="note" class="form-control form-control-sm" placeholder="Catatan verifikasi (opsional)">
+                                <div class="d-flex gap-2">
+                                    <button name="approved" value="true" class="btn btn-primary btn-sm" type="submit">Approve</button>
+                                    <button name="approved" value="false" class="btn btn-outline-danger btn-sm" type="submit">Reject</button>
+                                </div>
+                            </form>
+                        </div>
+                        <div th:unless="${c.status.name() == 'PENDING'}" class="meta" th:text="${c.reviewNote ?: 'Sudah diproses'}"></div>
+                    </td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(claims)}"><td colspan="5"><div class="empty-state"><div class="icon">✅</div><div class="fw-semibold">Belum ada klaim</div><div class="small">Klaim yang masuk akan tampil di sini.</div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

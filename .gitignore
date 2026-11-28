@@ -1,0 +1,25 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.iml
+
+# Logs / temp
+*.log
+*.tmp
+
+# Java / Maven build
+**/target/
+**/uploads/
+**/.classpath
+**/.project
+**/.settings/
+
+# Local env/config secrets (keep local only)
+**/application-local.properties
+.env
+.env.*
+
+# Packaging temp folder (rar already included as deliverable)
+UASPBO_KelasG_TemaD08_257006111221_257006111204_257006111206/

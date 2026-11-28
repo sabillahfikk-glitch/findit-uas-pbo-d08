@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Laporan Saya')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Laporan Saya</h1>
+            <p class="page-subtitle">Semua laporan hilang dan temuan yang Anda buat.</p>
+        </div>
+        <div class="d-flex gap-2 flex-wrap">
+            <a th:href="@{/reports/lost/new}" class="btn btn-outline-primary">Lapor Hilang</a>
+            <a th:href="@{/reports/found/new}" class="btn btn-primary">Lapor Temuan</a>
+        </div>
+    </div>
+    <div th:if="${param.created}" class="alert alert-success mb-3">Laporan berhasil dibuat.</div>
+    <div class="panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Tipe</th><th>Barang</th><th>Kategori</th><th>Lokasi</th><th>Tanggal</th><th>Status</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="r : ${reports}">
+                    <td><span class="type-badge" th:text="${r.reportType}"></span></td>
+                    <td class="fw-semibold" th:text="${r.itemName}"></td>
+                    <td class="meta" th:text="${r.category}"></td>
+                    <td class="meta" th:text="${r.location}"></td>
+                    <td class="meta" th:text="${r.eventDate}"></td>
+                    <td><span class="badge-status" th:classappend="${' status-' + r.status}" th:text="${r.status}"></span></td>
+                    <td class="text-end"><a th:href="@{'/reports/' + ${r.id}}" class="btn btn-sm btn-outline-primary">Detail</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(reports)}"><td colspan="7"><div class="empty-state"><div class="icon">📄</div><div class="fw-semibold">Belum ada laporan</div><div class="small">Laporan yang Anda buat akan muncul di sini.</div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>

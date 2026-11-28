@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Klaim Saya')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main id="main-content" class="page-wrap">
+<div class="container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Klaim Saya</h1>
+            <p class="page-subtitle">Pantau status klaim kepemilikan barang yang Anda ajukan.</p>
+        </div>
+    </div>
+    <div class="panel">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead><tr><th>Barang</th><th>Tanggal Klaim</th><th>Status</th><th>Catatan Admin</th><th></th></tr></thead>
+                <tbody>
+                <tr th:each="c : ${claims}">
+                    <td class="fw-semibold" th:text="${c.foundReport.itemName}"></td>
+                    <td class="meta" th:text="${#temporals.format(c.claimDate, 'dd MMM yyyy HH:mm')}"></td>
+                    <td><span class="badge-status" th:classappend="${' status-' + c.status}" th:text="${c.status}"></span></td>
+                    <td class="meta" th:text="${c.reviewNote ?: '-'}"></td>
+                    <td class="text-end"><a th:href="@{'/reports/' + ${c.foundReport.id}}" class="btn btn-sm btn-outline-primary">Lihat Laporan</a></td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(claims)}"><td colspan="5"><div class="empty-state"><div class="icon">🧾</div><div class="fw-semibold">Belum ada klaim</div><div class="small">Klaim yang Anda ajukan akan muncul di sini.</div></div></td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</main>
+<th:block th:replace="~{fragments/layout :: scripts}"></th:block>
+</body>
+</html>
