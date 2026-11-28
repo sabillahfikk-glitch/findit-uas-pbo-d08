@@ -45,11 +45,20 @@ public class DashboardController {
             model.addAttribute("recentReports", reports.stream().sorted((a,b) -> b.getCreatedAt().compareTo(a.getCreatedAt())).limit(5).toList());
         } else {
             var myReports = reportRepository.findByReporterId(user.getId());
+            var sorted = myReports.stream().sorted((a,b) -> b.getCreatedAt().compareTo(a.getCreatedAt())).toList();
+            long open = myReports.stream().filter(r -> r.getStatus() == ReportStatus.OPEN).count();
+            long matched = myReports.stream().filter(r -> r.getStatus() == ReportStatus.MATCHED).count();
+            long claimed = myReports.stream().filter(r -> r.getStatus() == ReportStatus.CLAIMED).count();
+            long returned = myReports.stream().filter(r -> r.getStatus() == ReportStatus.RETURNED).count();
             model.addAttribute("myReports", myReports.size());
             model.addAttribute("myLost", myReports.stream().filter(r -> r.getReportType() == ReportType.LOST).count());
             model.addAttribute("myFound", myReports.stream().filter(r -> r.getReportType() == ReportType.FOUND).count());
             model.addAttribute("myClaims", claimRepository.findByClaimantIdOrderByClaimDateDesc(user.getId()).size());
-            model.addAttribute("recentReports", myReports.stream().sorted((a,b) -> b.getCreatedAt().compareTo(a.getCreatedAt())).limit(5).toList());
+            model.addAttribute("myOpen", open);
+            model.addAttribute("myMatched", matched);
+            model.addAttribute("myClaimed", claimed);
+            model.addAttribute("myReturned", returned);
+            model.addAttribute("recentReports", sorted.stream().limit(4).toList());
         }
         return "dashboard/index";
     }
