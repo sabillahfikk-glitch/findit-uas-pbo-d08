@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FindIt — Presentasi UAS PBO D08</title>
+<style>
+:root{
+  --bg:#f4f7f5; --surface:#ffffff; --text:#18211d; --muted:#5f6f67; --line:#dde6e0;
+  --green:#1f7a5a; --green-dark:#176247; --green-soft:#e6f3ed; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;font-family:"Segoe UI","Inter",system-ui,-apple-system,sans-serif;background:#0f1512;color:var(--text)}
+.deck{position:relative;width:100vw;height:100vh;overflow:hidden}
+.slide{position:absolute;inset:0;display:flex;flex-direction:column;padding:48px 64px;background:var(--bg);opacity:0;transform:translateX(40px) scale(.985);transition:opacity .55s ease,transform .55s ease;pointer-events:none;overflow-y:auto}
+.slide.active{opacity:1;transform:none;pointer-events:auto;z-index:2}
+.slide.prev{opacity:0;transform:translateX(-40px) scale(.985)}
+.slide-title-page{background:linear-gradient(160deg,#ffffff 0%,#eef6f1 100%);justify-content:center;padding:0}
+.title-hero{background:var(--green);color:#fff;padding:48px 64px 40px}
+.title-hero h1{font-size:clamp(28px,4vw,48px);line-height:1.15;letter-spacing:-.03em;margin-bottom:10px}
+.title-hero p{font-size:clamp(16px,2vw,22px);color:#d6eae2}
+.title-body{padding:40px 64px}
+.title-body .kicker{font-size:14px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green);margin-bottom:14px}
+.title-body ul{list-style:none;display:grid;gap:8px;font-size:20px}
+.title-body li strong{color:var(--text)}
+.title-body .meta{margin-top:24px;color:var(--muted);font-size:16px}
+.badge{display:inline-block;background:var(--green-soft);color:var(--green-dark);padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;letter-spacing:.02em}
+h2{font-size:clamp(28px,3.2vw,42px);line-height:1.15;letter-spacing:-.03em;color:var(--text)}
+.subtitle{color:var(--muted);font-size:18px;margin-top:6px}
+.head{margin-bottom:28px;position:relative;padding-bottom:18px}
+.head::after{content:"";position:absolute;left:0;bottom:0;width:72px;height:4px;border-radius:4px;background:var(--green)}
+.content{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;max-width:1150px}
+.bullets{list-style:none;display:grid;gap:14px}
+.bullets li{position:relative;padding-left:28px;font-size:clamp(17px,1.8vw,22px);line-height:1.55;color:#24302b}
+.bullets li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:10px;border-radius:3px;background:var(--green);transform:translateY(-50%)}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 4px 20px rgba(24,33,29,.04)}
+.card h3{font-size:16px;color:var(--green);text-transform:uppercase;letter-spacing:.05em;margin-bottom:10px}
+.card p,.card li{font-size:17px;line-height:1.55;color:#2a3631}
+.card ul{padding-left:18px;display:grid;gap:6px}
+.table-wrap{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(24,33,29,.04)}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th{background:var(--green);color:#fff;text-align:left;padding:14px 16px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+td{padding:13px 16px;border-top:1px solid #e7eeea;vertical-align:top;line-height:1.5}
+tr:nth-child(even) td{background:#f8fbf9}
+.pill{display:inline-block;padding:4px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e7f7ee;color:#15803d}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px;text-align:center}
+.stat .num{font-size:40px;font-weight:800;color:var(--green);line-height:1;letter-spacing:-.03em}
+.stat .lbl{font-size:13px;color:var(--muted);margin-top:6px;font-weight:600;text-transform:uppercase;letter-spacing:.03em}
+.note{margin-top:18px;padding:14px 18px;background:var(--green-soft);color:#1a5a44;border-radius:12px;font-size:15px;font-weight:600}
+/* fragments */
+.fragment{opacity:0;transform:translateY(18px);transition:opacity .45s ease,transform .45s ease}
+.fragment.visible{opacity:1;transform:none}
+/* controls */
+.controls{position:fixed;right:24px;bottom:20px;display:flex;gap:8px;z-index:20}
+.ctrl{width:44px;height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.18);background:rgba(24,33,29,.72);color:#fff;font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+.ctrl:hover{background:rgba(31,122,90,.9)}
+.ctrl:focus-visible{outline:3px solid rgba(31,122,90,.5);outline-offset:2px}
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--green);width:0%;z-index:30;transition:width .35s ease}
+.counter{position:fixed;left:24px;bottom:28px;color:rgba(255,255,255,.75);font-size:13px;font-weight:600;z-index:20;letter-spacing:.03em}
+.hint{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);color:rgba(255,255,255,.55);font-size:12px;z-index:20;white-space:nowrap}
+@media (max-width:900px){
+  .slide{padding:32px 24px 80px}.title-hero,.title-body{padding:32px 24px}
+  .grid-2,.stat-row{grid-template-columns:1fr}
+  th,td{font-size:14px;padding:10px 12px}
+  .hint{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .slide,.fragment,.progress{transition:none}
+}
+@media print{
+  html,body{overflow:visible;background:#fff}.deck{height:auto}.slide{position:relative;opacity:1;transform:none;pointer-events:auto;page-break-after:always;height:100vh}
+  .controls,.progress,.counter,.hint{display:none}.fragment{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide slide-title-page active">
+    <div class="title-hero">
+      <span class="badge" style="background:rgba(255,255,255,.16);color:#fff;margin-bottom:16px">UAS PBO 2026</span>
+      <h1 class="fragment visible">FindIt — Smart Lost &amp; Found<br>Management System</h1>
+      <p class="fragment">Pemrograman Berorientasi Objek — Tema D08</p>
+    </div>
+    <div class="title-body">
+      <div class="kicker fragment">Kelas G — Kelompok 7</div>
+      <ul>
+        <li class="fragment"><strong>Taufik Sabillah</strong> — 257006111221</li>
+        <li class="fragment"><strong>Rifqi Revanza</strong> — 257006111204</li>
+        <li class="fragment"><strong>Salsa January</strong> — 257006111206</li>
+      </ul>
+      <div class="meta fragment">Dosen: Rohmat Gunawan, M.T. &nbsp;|&nbsp; Semester Ganjil 2026/2027</div>
+    </div>
+  </section>
+
+  <!-- 2. Latar Belakang -->
+  <section class="slide">
+    <div class="head"><h2>Latar Belakang &amp; Tujuan</h2><div class="subtitle">Mengapa FindIt dibutuhkan</div></div>
+    <div class="content"><ul class="bullets">
+      <li class="fragment"><strong>Masalah:</strong> Laporan barang hilang/ditemukan tersebar, sulit dicari, pencocokan manual, verifikasi klaim lemah, dan status tidak jelas.</li>
+      <li class="fragment"><strong>Tujuan:</strong> Platform web terpusat untuk laporan lost/found, pencarian/filter, smart matching otomatis, dan klaim terverifikasi admin.</li>
+      <li class="fragment"><strong>Target pengguna:</strong> Member (mahasiswa/dosen/staf) dan Admin (pengelola lost &amp; found).</li>
+      <li class="fragment"><strong>Manfaat:</strong> Proses pelaporan lebih cepat, transparan, dan terdokumentasi.</li>
+    </ul></div>
+  </section>
+
+  <!-- 3. OOA -->
+  <section class="slide">
+    <div class="head"><h2>Hasil OOA</h2><div class="subtitle">Aktor, kebutuhan, dan use case</div></div>
+    <div class="content"><div class="table-wrap fragment"><table>
+      <thead><tr><th>Artefak OOA</th><th>Hasil</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Aktor</strong></td><td>Member, Admin (Petugas digabung ke Admin) <em>[asumsi desain]</em></td></tr>
+        <tr><td><strong>Kebutuhan Fungsional</strong></td><td>12 FR: register/login, CRUD lost/found, upload foto, search/filter, smart matching, klaim, verifikasi, notifikasi, dashboard</td></tr>
+        <tr><td><strong>Kebutuhan Nonfungsional</strong></td><td>Usability, Security (hash + role + validasi), Reliability, Maintainability, Performance</td></tr>
+        <tr><td><strong>Use Case Diagram</strong></td><td>13 use case utama; Member &amp; Admin</td></tr>
+        <tr><td><strong>Use Case Scenario</strong></td><td>UC-03 Create Lost Report, UC-08 Submit Claim, UC-11 Verify Claim</td></tr>
+        <tr><td><strong>Conceptual Class</strong></td><td>User, Member, Admin, Report, LostReport, FoundReport, Claim, MatchResult, Notification</td></tr>
+      </tbody>
+    </table></div></div>
+  </section>
+
+  <!-- 4. OOD -->
+  <section class="slide">
+    <div class="head"><h2>Hasil OOD</h2><div class="subtitle">Desain kelas, alur, dan data</div></div>
+    <div class="content"><ul class="bullets">
+      <li class="fragment"><strong>Design Class Diagram:</strong> 12 kelas (User/Member/Admin, Report/LostReport/FoundReport, Claim, MatchResult, Notification, service).</li>
+      <li class="fragment"><strong>Hubungan:</strong> inheritance (User, Report), association (Member–Report/Claim), aggregation (FoundReport–Claim), dependency ke service.</li>
+      <li class="fragment"><strong>Sequence Diagram (3):</strong> Create Lost Report + Matching, Submit Claim, Verify Claim by Admin.</li>
+      <li class="fragment"><strong>Activity Diagram (2):</strong> Lost Report Submission &amp; Matching, Claim Verification.</li>
+      <li class="fragment"><strong>Penyimpanan:</strong> MySQL (XAMPP) + JPA/Hibernate; foto disimpan file, path di DB; ERD 6 tabel utama.</li>
+    </ul></div>
+  </section>
+
+  <!-- 5. OOP -->
+  <section class="slide">
+    <div class="head"><h2>Implementasi OOP</h2><div class="subtitle">Bukti konsep pada kode Java</div></div>
+    <div class="content"><div class="table-wrap fragment"><table>
+      <thead><tr><th>Konsep OOP</th><th>Implementasi di FindIt</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Encapsulation</strong></td><td>Atribut private + getter/setter; validasi lewat method/service</td></tr>
+        <tr><td><strong>Inheritance</strong></td><td>User → Member, Admin; Report → LostReport, FoundReport (JPA JOINED)</td></tr>
+        <tr><td><strong>Polymorphism</strong></td><td><code>displayDashboard()</code>, <code>getSummary()</code>, <code>getReportType()</code> override; service memproses Report polimorfik</td></tr>
+        <tr><td><strong>Abstraction</strong></td><td>Abstract class User &amp; Report; interface service/repository</td></tr>
+        <tr><td><strong>Collection</strong></td><td>List&lt;Report&gt;, List&lt;Claim&gt;, List&lt;MatchResult&gt;, List&lt;Notification&gt;</td></tr>
+        <tr><td><strong>Exception Handling</strong></td><td>ValidationException, ResourceNotFoundException, DuplicateClaimException, GlobalExceptionHandler</td></tr>
+      </tbody>
+    </table></div></div>
+  </section>
+
+  <!-- 6. Arsitektur -->
+  <section class="slide">
+    <div class="head"><h2>Arsitektur &amp; Stack Teknis</h2><div class="subtitle">Spring Boot MVC + MySQL</div></div>
+    <div class="content"><ul class="bullets">
+      <li class="fragment"><strong>Stack:</strong> Java 17, Spring Boot 3.3.5, Thymeleaf, Bootstrap 5, Spring Data JPA, Spring Security, MySQL (XAMPP), Maven.</li>
+      <li class="fragment"><strong>Layer:</strong> Controller → Service/ServiceImpl → Repository → Entity/DB; DTO untuk form; GlobalExceptionHandler untuk error.</li>
+      <li class="fragment"><strong>Fitur utama:</strong> Auth+role, CRUD Lost/Found, upload foto JPG/PNG 2MB, search/filter, smart matching, claim &amp; verifikasi admin, notifikasi, dashboard.</li>
+      <li class="fragment"><strong>Smart matching:</strong> skor = nama 35% + kategori 25% + lokasi 20% + tanggal 20%; kandidat jika ≥ 70%.</li>
+    </ul></div>
+  </section>
+
+  <!-- 7. Tampilan -->
+  <section class="slide">
+    <div class="head"><h2>Tampilan Aplikasi</h2><div class="subtitle">UI modern, responsif, aksesibel</div></div>
+    <div class="content">
+      <div class="grid-2">
+        <div class="card fragment"><h3>Member</h3><ul>
+          <li>Login/Register dengan validasi &amp; feedback</li>
+          <li>Dashboard visual: statistik, status perjalanan, aksi cepat</li>
+          <li>Cari laporan: filter keyword/kategori/lokasi/tipe</li>
+          <li>Detail: foto, metadata, kandidat match, klaim</li>
+        </ul></div>
+        <div class="card fragment"><h3>Admin</h3><ul>
+          <li>Dashboard statistik sistem</li>
+          <li>Verifikasi klaim: approve/reject + catatan</li>
+          <li>Kelola semua laporan</li>
+          <li>Kontrol akses role-based (403 untuk member)</li>
+        </ul></div>
+      </div>
+      <div class="note fragment">Screenshot bukti tersedia di folder <code>bukti-pengujian/</code> dan saat demo aplikasi.</div>
+    </div>
+  </section>
+
+  <!-- 8. Pengujian -->
+  <section class="slide">
+    <div class="head"><h2>Hasil Pengujian</h2><div class="subtitle">12 skenario dieksekusi</div></div>
+    <div class="content">
+      <div class="table-wrap fragment"><table>
+        <thead><tr><th>ID</th><th>Skenario</th><th>Status</th><th>Bukti</th></tr></thead>
+        <tbody>
+          <tr><td>TC-01..04</td><td>Register valid/duplikat, login valid/salah password</td><td><span class="pill">Pass</span></td><td>Screenshot</td></tr>
+          <tr><td>TC-05..07</td><td>Buat lost report valid, validasi kosong, upload invalid</td><td><span class="pill">Pass</span></td><td>Screenshot</td></tr>
+          <tr><td>TC-08</td><td>Smart matching lost-found mirip (skor 100%)</td><td><span class="pill">Pass</span></td><td>Detail + DB</td></tr>
+          <tr><td>TC-09..10</td><td>Submit claim valid, tolak klaim duplikat</td><td><span class="pill">Pass</span></td><td>Screenshot</td></tr>
+          <tr><td>TC-11</td><td>Admin approve claim, status &amp; notifikasi konsisten</td><td><span class="pill">Pass</span></td><td>Screenshot + DB</td></tr>
+          <tr><td>TC-12</td><td>Member akses /admin/claims ditolak (403)</td><td><span class="pill">Pass</span></td><td>Screenshot</td></tr>
+        </tbody>
+      </table></div>
+      <div class="stat-row">
+        <div class="stat fragment"><div class="num">12</div><div class="lbl">Total</div></div>
+        <div class="stat fragment"><div class="num">12</div><div class="lbl">Pass</div></div>
+        <div class="stat fragment"><div class="num">0</div><div class="lbl">Fail</div></div>
+        <div class="stat fragment"><div class="num">0</div><div class="lbl">Blocked</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Pembagian Tugas -->
+  <section class="slide">
+    <div class="head"><h2>Pembagian Tugas Kelompok</h2><div class="subtitle">Kelas G — Kelompok 7</div></div>
+    <div class="content"><div class="table-wrap fragment"><table>
+      <thead><tr><th>Anggota</th><th>NIM</th><th>Tugas Utama</th><th>Kontribusi</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Taufik Sabillah</strong></td><td>257006111221</td><td>OOA, auth/user, BAB I-II</td><td>Analisis, use case, skenario, login/register, role</td></tr>
+        <tr><td><strong>Rifqi Revanza</strong></td><td>257006111204</td><td>OOD, report CRUD, database</td><td>Class/ERD, skema MySQL, CRUD report, search/filter</td></tr>
+        <tr><td><strong>Salsa January</strong></td><td>257006111206</td><td>Matching/claim, testing, BAB IV-V</td><td>MatchingService, claim flow, notifikasi, pengujian, bukti</td></tr>
+      </tbody>
+    </table></div>
+    <div class="note fragment">Catatan: semua anggota wajib memahami keseluruhan desain dan implementasi OOP.</div>
+    </div>
+  </section>
+
+  <!-- 10. Kesimpulan -->
+  <section class="slide">
+    <div class="head"><h2>Kesimpulan &amp; Saran</h2><div class="subtitle">Hasil dan arah pengembangan</div></div>
+    <div class="content"><ul class="bullets">
+      <li class="fragment">FindIt berhasil dirancang dan diimplementasikan dengan pendekatan <strong>OOA, OOD, dan OOP</strong> sesuai tema D08.</li>
+      <li class="fragment">Konsep OOP utama (encapsulation, inheritance, polymorphism, abstraction) diterapkan nyata pada domain model dan service.</li>
+      <li class="fragment">Fitur inti berjalan: auth/role, CRUD laporan, upload, search/filter, smart matching, claim, verifikasi admin, notifikasi, dashboard.</li>
+      <li class="fragment"><strong>12 skenario pengujian lulus</strong>; sistem siap untuk demo dan evaluasi UAS.</li>
+      <li class="fragment"><strong>Saran:</strong> notifikasi email/push, audit log, ML matching, deployment cloud, dan pengujian otomatis lebih luas.</li>
+    </ul></div>
+  </section>
+
+</div>
+
+<div class="progress" id="progress"></div>
+<div class="counter" id="counter"></div>
+<div class="hint">Klik / Spasi / ← → untuk navigasi</div>
+<div class="controls">
+  <button class="ctrl" id="prev" aria-label="Slide sebelumnya">‹</button>
+  <button class="ctrl" id="next" aria-label="Slide berikutnya">›</button>
+</div>
+
+<script>
+(function(){
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const progress = document.getElementById('progress');
+  const counter = document.getElementById('counter');
+  let idx = 0;
+
+  function fragments(slide){ return Array.from(slide.querySelectorAll('.fragment')); }
+  function visibleCount(slide){ return fragments(slide).filter(f=>f.classList.contains('visible')).length; }
+
+  function show(i, dir){
+    i = Math.max(0, Math.min(slides.length-1, i));
+    const prevIdx = idx;
+    slides[prevIdx].classList.remove('active','prev');
+    if (dir < 0) slides[prevIdx].classList.add('prev');
+    idx = i;
+    slides[idx].classList.add('active');
+    slides[idx].classList.remove('prev');
+    // reset fragments when moving forward into slide; show all when moving backward
+    if (dir > 0) fragments(slides[idx]).forEach(f=>f.classList.remove('visible'));
+    if (dir < 0) fragments(slides[idx]).forEach(f=>f.classList.add('visible'));
+    update();
+  }
+
+  function update(){
+    progress.style.width = ((idx+1)/slides.length*100) + '%';
+    counter.textContent = (idx+1) + ' / ' + slides.length;
+  }
+
+  function next(){
+    const fr = fragments(slides[idx]).filter(f=>!f.classList.contains('visible'));
+    if (fr.length) { fr[0].classList.add('visible'); return; }
+    if (idx < slides.length-1) show(idx+1, 1);
+  }
+  function prev(){
+    const fr = fragments(slides[idx]).filter(f=>f.classList.contains('visible'));
+    // keep first fragment visible on title slide? no, allow hiding back to initial; but easier: hide last visible
+    if (fr.length && !(idx===0 && fr.length===1)) { fr[fr.length-1].classList.remove('visible'); return; }
+    if (idx > 0) show(idx-1, -1);
+  }
+
+  document.getElementById('next').addEventListener('click', next);
+  document.getElementById('prev').addEventListener('click', prev);
+  document.addEventListener('keydown', e=>{
+    if (['ArrowRight',' ','PageDown','Enter'].includes(e.key)) { e.preventDefault(); next(); }
+    if (['ArrowLeft','PageUp','Backspace'].includes(e.key)) { e.preventDefault(); prev(); }
+    if (e.key === 'Home') { e.preventDefault(); show(0, -1); }
+    if (e.key === 'End') { e.preventDefault(); show(slides.length-1, 1); fragments(slides[idx]).forEach(f=>f.classList.add('visible')); }
+  });
+  document.querySelector('.deck').addEventListener('click', e=>{
+    if (e.target.closest('.controls')) return;
+    next();
+  });
+  let touchX=null;
+  document.addEventListener('touchstart',e=>{touchX=e.changedTouches[0].clientX},{passive:true});
+  document.addEventListener('touchend',e=>{if(touchX==null)return; const dx=e.changedTouches[0].clientX-touchX; if(Math.abs(dx)>40){dx<0?next():prev();} touchX=null;},{passive:true});
+
+  // initial: first slide, reveal first fragment already visible in markup
+  fragments(slides[0]).forEach((f,i)=>{ if(i===0) f.classList.add('visible'); });
+  update();
+})();
+</script>
+</body>
+</html>
