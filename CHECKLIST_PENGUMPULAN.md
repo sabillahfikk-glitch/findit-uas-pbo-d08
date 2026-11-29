@@ -5,7 +5,7 @@ Gunakan checklist ini sebelum deadline **06-Desember-2026 23:50**.
 ## Format Folder
 
 Nama folder/arsip:
-`UASPBO_KelasG_TemaD08_257006111221_257006111204_257006111206.rar`
+`UASPBO_KelasG_TemaD08_257006111221_257006111204_257006111194.rar`
 
 Isi wajib:
 - [ ] `01_Laporan_Project.pdf`

@@ -5,7 +5,7 @@ Target: 10–15 halaman, format PPTX. Sesuaikan dengan ketentuan soal UAS.
 ## Slide 1 — Judul
 - **Smart Lost and Found Management System (FindIt)**
 - UAS PBO, Kelas G, Kelompok 7, Tema D08
-- Anggota: Taufik Sabillah (257006111221), Rifqi Revanza (257006111204), Salsa January (257006111206)
+- Anggota: Taufik Sabillah (257006111221), Muhamad Rifqi Revanza (257006111204), Salsa Januar Rizky (257006111194)
 - Dosen: Rohmat Gunawan, M.T.
 
 ## Slide 2 — Latar Belakang & Masalah

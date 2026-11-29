@@ -4,8 +4,8 @@ Aplikasi web **Smart Lost and Found Management System** (FindIt) untuk UAS PBO.
 
 ## Anggota Kelompok
 - Taufik Sabillah (257006111221)
-- Rifqi Revanza (257006111204)
-- Salsa January (257006111206)
+- Muhamad Rifqi Revanza (257006111204)
+- Salsa Januar Rizky (257006111194)
 
 ## Stack
 - Java 17, Spring Boot 3.3.5, Maven

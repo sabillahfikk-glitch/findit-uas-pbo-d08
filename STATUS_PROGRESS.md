@@ -9,7 +9,7 @@ Update terakhir: implementasi web, UI modern, smoke test, dan packaging draft se
 - [x] Kerangka laporan BAB I–VI: `Kerangka_Laporan_UAS_PBO.md`.
 - [x] Rencana 12 skenario uji: `Rencana_Pengujian.md`.
 - [x] Checklist pengumpulan + template `03_Link_Video.txt`.
-- [x] Identitas diisi: Kelas G, Kelompok 7 — Taufik Sabillah (257006111221), Rifqi Revanza (257006111204), Salsa January (257006111206).
+- [x] Identitas diisi: Kelas G, Kelompok 7 — Taufik Sabillah (257006111221), Muhamad Rifqi Revanza (257006111204), Salsa Januar Rizky (257006111194).
 - [x] JDK 21 Temurin terpasang dan `javac` terverifikasi.
 - [x] Maven 3.9.9 terpasang di `C:\Users\Boy\Tools\apache-maven-3.9.9`.
 - [x] MySQL XAMPP terdeteksi aktif; database `findit_db` dibuat dari `database/schema.sql`.

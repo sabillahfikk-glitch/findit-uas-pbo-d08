@@ -16,8 +16,8 @@
 | No | Nama | NIM | Peran/Tugas |
 |---:|---|---|---|
 | 1 | Taufik Sabillah | 257006111221 | OOA, auth/user, dokumentasi BAB I-II *(usulan)* |
-| 2 | Rifqi Revanza | 257006111204 | OOD, report CRUD, database *(usulan)* |
-| 3 | Salsa January | 257006111206 | Matching/claim, testing, BAB IV-V *(usulan)* |
+| 2 | Muhamad Rifqi Revanza | 257006111204 | OOD, report CRUD, database *(usulan)* |
+| 3 | Salsa Januar Rizky | 257006111194 | Matching/claim, testing, BAB IV-V *(usulan)* |
 
 ---
 

@@ -16,8 +16,8 @@ Dokumen ini untuk dikunci bersama anggota kelompok sebelum implementasi besar.
 | No | Nama | NIM | Peran/Tugas (usulan) |
 |---:|---|---|---|
 | 1 | Taufik Sabillah | 257006111221 | Anggota 1 - OOA, auth/user, dokumentasi BAB I-II |
-| 2 | Rifqi Revanza | 257006111204 | Anggota 2 - OOD, report CRUD, database |
-| 3 | Salsa January | 257006111206 | Anggota 3 - Matching/claim, testing, BAB IV-V |
+| 2 | Muhamad Rifqi Revanza | 257006111204 | Anggota 2 - OOD, report CRUD, database |
+| 3 | Salsa Januar Rizky | 257006111194 | Anggota 3 - Matching/claim, testing, BAB IV-V |
 
 > Pembagian tugas masih usulan; sesuaikan jika kelompok sepakat pembagian lain.
 

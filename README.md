@@ -7,8 +7,8 @@ Project UAS Pemrograman Berorientasi Objek — Tema **D08: Smart Lost and Found 
 - **Kelompok**: 7
 - **Anggota**:
   1. Taufik Sabillah (257006111221)
-  2. Rifqi Revanza (257006111204)
-  3. Salsa January (257006111206)
+  2. Muhamad Rifqi Revanza (257006111204)
+  3. Salsa Januar Rizky (257006111194)
 
 ## Fitur utama
 - Auth (register/login) + role-based access (Member/Admin)
