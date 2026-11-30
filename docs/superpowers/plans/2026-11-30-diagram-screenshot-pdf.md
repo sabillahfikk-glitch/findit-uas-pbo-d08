@@ -39,20 +39,20 @@
 - Consumes: `C:\Users\Boy\Downloads\Uas PBO\OOA_OOD_Rancangan.md`
 - Produces: 9 PNG files named `01-use-case.png` … `09-erd.png` in `diagrams/`, in source order.
 
-- [ ] **Step 1: Write extractor**
+- [x] **Step 1: Write extractor**
 
 `extract_mermaid.py` reads the markdown, finds every ```mermaid ... ``` block, writes each block to `diagrams/<NN>-<slug>.mmd` with a hardcoded slug list: `use-case`, `conceptual-class`, `design-class`, `sd-01`, `sd-02`, `sd-03`, `ad-01`, `ad-02`, `erd`.
 
-- [ ] **Step 2: Run extractor and assert count**
+- [x] **Step 2: Run extractor and assert count**
 
 Run: `python extract_mermaid.py`
 Expected: stdout contains `blocks=9`; directory contains 9 `.mmd` files.
 
-- [ ] **Step 3: Write render script**
+- [x] **Step 3: Write render script**
 
 `render_mermaid.ps1` loops over `diagrams/*.mmd` and runs `npx --yes @mermaid-js/mermaid-cli -i <file>.mmd -o <file>.png -b white -s 2` for each. If `npx` fails, stop with non-zero exit; do not silently skip.
 
-- [ ] **Step 4: Run renderer and verify**
+- [x] **Step 4: Run renderer and verify**
 
 Run: `powershell -File render_mermaid.ps1`
 Expected: 9 PNG files exist, each larger than 10 KB.
@@ -68,20 +68,20 @@ Expected: 9 PNG files exist, each larger than 10 KB.
 - Consumes: diagram PNG paths from Task 1 and screenshot filenames: `TC-03-login-valid.png`, `dashboard-member-modern.png`, `dashboard-admin-modern.png`, `TC-05-lost-report-form.png`, `TC-08-matching-lost-detail.png`, `TC-09-claim-form.png`, `TC-11-admin-claims.png`.
 - Produces: regenerated `01_Laporan_Project.pdf` containing `figure()` flowables and captions.
 
-- [ ] **Step 1: Add `figure()` helper**
+- [x] **Step 1: Add `figure()` helper**
 
 Define `figure(path, caption)` in the generator: compute `scale = min(16*cm/w, 9*cm/h)`, append `Image(path, width=w*scale, height=h*scale)` with `hAlign='CENTER'`, then append a `Caption` paragraph. It must raise `FileNotFoundError` if `path` does not exist.
 
-- [ ] **Step 2: Verify screenshot files exist**
+- [x] **Step 2: Verify screenshot files exist**
 
 Run a script that checks the 7 screenshot paths above.
 Expected: all `True`; abort before build if any `False`.
 
-- [ ] **Step 3: Insert figures**
+- [x] **Step 3: Insert figures**
 
 Add in BAB II: `Gambar 2.1` after `2.6 Use Case Diagram`, `Gambar 2.2` after `2.8`. Add in BAB III: `Gambar 3.1` after `3.1`, `Gambar 3.2`–`3.4` after `3.3`, `Gambar 3.5`–`3.6` after `3.4`, `Gambar 3.7` after `3.6`. Rename current `4.5 Kendala Implementasi` to `4.6`, and add new `4.5 Tampilan Aplikasi` containing `Gambar 4.1`–`4.7`.
 
-- [ ] **Step 4: Build PDF**
+- [x] **Step 4: Build PDF**
 
 Run: `python gen_laporan_template.py`
 Expected: exit 0, no `LayoutError`, stdout ends with the output path.
@@ -97,17 +97,17 @@ Expected: exit 0, no `LayoutError`, stdout ends with the output path.
 - Consumes: PDF from Task 2, `pack.py`, verification script.
 - Produces: committed UAS report with diagrams and screenshots.
 
-- [ ] **Step 1: Verify PDF content**
+- [x] **Step 1: Verify PDF content**
 
 Run: `python verify_uas.py`
 Expected: `pdf.total_images >= 17` (1 logo + 9 diagrams + 7 screenshots), `headings` all true, and text contains `Gambar 2.1`, `Gambar 3.1`, `Gambar 4.1`.
 
-- [ ] **Step 2: Copy and compare**
+- [x] **Step 2: Copy and compare**
 
 Run: `Copy-Item <repo PDF> <Downloads PDF> -Force`, then compare SHA256 of both paths.
 Expected: hashes identical.
 
-- [ ] **Step 3: Rebuild archive and commit**
+- [x] **Step 3: Rebuild archive and commit**
 
 Run: `python pack.py`, then `git add <spec> <plan> 01_Laporan_Project.pdf <rar>` and commit with message `docs: embed diagrams and screenshots in UAS report`.
 Expected: commit succeeds; archive contains 3 required files.
