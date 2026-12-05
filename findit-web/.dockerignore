@@ -1,0 +1,9 @@
+target/
+uploads/
+.git/
+.gitignore
+*.log
+*.md
+.env
+.env.*
+application-local.properties
